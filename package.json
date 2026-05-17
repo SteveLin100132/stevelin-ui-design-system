@@ -1,0 +1,24 @@
+{
+  "name": "design-system-root",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @stevelin/ui storybook",
+    "build": "pnpm --filter @stevelin/ui build",
+    "registry:build": "pnpm dlx shadcn@latest build --output public/registry",
+    "registry:serve": "node scripts/serve-registry.mjs",
+    "storybook": "pnpm --filter @stevelin/ui storybook",
+    "build-storybook": "pnpm --filter @stevelin/ui build-storybook",
+    "test": "pnpm --filter @stevelin/ui test",
+    "test:watch": "pnpm --filter @stevelin/ui test:watch",
+    "lint": "pnpm --filter @stevelin/ui lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\""
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

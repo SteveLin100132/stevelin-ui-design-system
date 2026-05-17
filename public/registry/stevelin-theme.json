@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stevelin-theme",
+  "title": "Stevelin Theme",
+  "description": "Shared design tokens and base layer for Stevelin UI registry items.",
+  "cssVars": {
+    "theme": {
+      "font-sans": "Inter, Noto Sans TC, sans-serif"
+    },
+    "light": {
+      "background": "#f8fafc",
+      "foreground": "#0f172a",
+      "card": "#ffffff",
+      "card-foreground": "#0f172a",
+      "popover": "#ffffff",
+      "popover-foreground": "#0f172a",
+      "primary": "#f97316",
+      "primary-foreground": "#ffffff",
+      "secondary": "#eff6ff",
+      "secondary-foreground": "#1d4ed8",
+      "muted": "#f1f5f9",
+      "muted-foreground": "#475569",
+      "accent": "#fff7ed",
+      "accent-foreground": "#c2410c",
+      "destructive": "#ef4444",
+      "destructive-foreground": "#ffffff",
+      "border": "#e2e8f0",
+      "input": "#e2e8f0",
+      "ring": "#f97316",
+      "radius": "0.75rem",
+      "brand-blue": "#3b82f6",
+      "brand-blue-foreground": "#ffffff",
+      "success": "#22c55e",
+      "success-foreground": "#166534",
+      "warning": "#f59e0b",
+      "warning-foreground": "#92400e",
+      "gradient-brand": "linear-gradient(135deg, #fb923c 0%, #ea580c 45%, #2563eb 100%)",
+      "gradient-blue": "linear-gradient(135deg, #60a5fa 0%, #1d4ed8 100%)",
+      "gradient-sidebar": "linear-gradient(175deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%)",
+      "shadow-brand": "0 12px 30px -14px rgba(234, 88, 12, 0.7)",
+      "shadow-soft": "0 10px 30px -18px rgba(15, 23, 42, 0.22)"
+    }
+  },
+  "css": {
+    "@layer base": {
+      "*": {
+        "border-color": "var(--border)"
+      },
+      "html": {
+        "font-family": "var(--font-sans)"
+      },
+      "body": {
+        "background-color": "var(--background)",
+        "color": "var(--foreground)",
+        "font-family": "var(--font-sans)",
+        "-webkit-font-smoothing": "antialiased",
+        "-moz-osx-font-smoothing": "grayscale"
+      },
+      "button:not(:disabled), [role='button']:not(:disabled)": {
+        "cursor": "pointer"
+      }
+    }
+  },
+  "type": "registry:theme"
+}

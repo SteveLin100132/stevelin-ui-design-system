@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "Inline feedback callout with branded emphasis states.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/registry/stevelin-theme.json",
+    "http://localhost:3000/registry/stevelin-utils.json"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/ui/alert/index.tsx",
+      "content": "import * as React from \"react\";\r\nimport { cva, type VariantProps } from \"class-variance-authority\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst alertVariants = cva(\r\n  \"relative grid gap-2 rounded-lg border px-4 py-4 text-sm shadow-[var(--shadow-soft)] [&>svg]:absolute [&>svg]:top-4 [&>svg]:left-4 [&>svg]:size-5 [&>svg]:text-current [&:has(>svg)]:pl-12\",\r\n  {\r\n    variants: {\r\n      variant: {\r\n        default: \"border-primary/15 bg-primary/5 text-foreground\",\r\n        destructive: \"border-destructive/20 bg-destructive/10 text-destructive\",\r\n      },\r\n    },\r\n    defaultVariants: {\r\n      variant: \"default\",\r\n    },\r\n  },\r\n);\r\n\r\n/**\r\n * Root alert props.\r\n */\r\nexport interface AlertProps\r\n  extends\r\n    React.HTMLAttributes<HTMLDivElement>,\r\n    VariantProps<typeof alertVariants> {}\r\n\r\n/**\r\n * Renders an inline feedback callout.\r\n */\r\nexport function Alert({ className, variant, ...props }: AlertProps) {\r\n  return (\r\n    <div\r\n      className={cn(alertVariants({ variant }), className)}\r\n      data-slot=\"alert\"\r\n      role=\"alert\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Renders the alert heading.\r\n */\r\nexport function AlertTitle({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLHeadingElement>) {\r\n  return (\r\n    <h5\r\n      className={cn(\"font-semibold tracking-tight\", className)}\r\n      data-slot=\"alert-title\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Renders the alert body copy.\r\n */\r\nexport function AlertDescription({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLDivElement>) {\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"text-muted-foreground text-sm [&_p]:leading-relaxed\",\r\n        className,\r\n      )}\r\n      data-slot=\"alert-description\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Positions an optional action in the alert.\r\n */\r\nexport function AlertAction({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLDivElement>) {\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"mt-2 flex justify-start md:absolute md:top-4 md:right-4 md:mt-0\",\r\n        className,\r\n      )}\r\n      data-slot=\"alert-action\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\nexport { alertVariants };",
+      "type": "registry:ui",
+      "target": "src/components/ui/alert.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

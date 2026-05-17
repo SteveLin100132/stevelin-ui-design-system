@@ -1,0 +1,3 @@
+- [ ] 繼續做第二批元件，依照 design html 追加 textarea/select/checkbox/radio/switch/dialog
+- [ ] 補 Astro 文件站，讓元件說明與 Storybook 串起來
+- [ ] 建立 registry 輸出格式與發版流程，讓其他專案可直接安裝 @stevelin/ui

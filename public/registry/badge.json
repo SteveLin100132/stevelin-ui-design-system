@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "Compact status badge for metadata and labels.",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/registry/stevelin-theme.json",
+    "http://localhost:3000/registry/stevelin-utils.json"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/ui/badge/index.tsx",
+      "content": "import * as React from \"react\";\r\nimport { Slot } from \"@radix-ui/react-slot\";\r\nimport { cva, type VariantProps } from \"class-variance-authority\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst badgeVariants = cva(\r\n  \"inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5\",\r\n  {\r\n    variants: {\r\n      variant: {\r\n        default: \"border-primary/15 bg-primary/10 text-primary\",\r\n        secondary:\r\n          \"border-[color:color-mix(in_srgb,var(--brand-blue)_25%,white)] bg-secondary text-secondary-foreground\",\r\n        destructive: \"border-destructive/15 bg-destructive/10 text-destructive\",\r\n        outline: \"border-border bg-card text-foreground\",\r\n        ghost: \"border-transparent bg-muted text-muted-foreground\",\r\n        link: \"border-transparent px-0 text-primary underline-offset-4 hover:underline\",\r\n      },\r\n    },\r\n    defaultVariants: {\r\n      variant: \"default\",\r\n    },\r\n  },\r\n);\r\n\r\n/**\r\n * Compact status and metadata indicator.\r\n */\r\nexport interface BadgeProps\r\n  extends\r\n    React.HTMLAttributes<HTMLDivElement>,\r\n    VariantProps<typeof badgeVariants> {\r\n  asChild?: boolean;\r\n}\r\n\r\n/**\r\n * Renders a pill-style badge aligned with the system color tokens.\r\n */\r\nexport function Badge({\r\n  className,\r\n  variant,\r\n  asChild = false,\r\n  ...props\r\n}: BadgeProps) {\r\n  const Comp = asChild ? Slot : \"div\";\r\n\r\n  return (\r\n    <Comp\r\n      className={cn(badgeVariants({ variant }), className)}\r\n      data-slot=\"badge\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\nexport { badgeVariants };\r\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/badge.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

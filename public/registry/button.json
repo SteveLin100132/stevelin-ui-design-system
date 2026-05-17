@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Branded action button for the Stevelin design system.",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/registry/stevelin-theme.json",
+    "http://localhost:3000/registry/stevelin-utils.json"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/ui/button/index.tsx",
+      "content": "import * as React from \"react\";\r\nimport { Slot } from \"@radix-ui/react-slot\";\r\nimport { cva, type VariantProps } from \"class-variance-authority\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst buttonVariants = cva(\r\n  \"inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold transition-all outline-none focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4\",\r\n  {\r\n    variants: {\r\n      variant: {\r\n        default:\r\n          \"bg-[image:var(--gradient-brand)] text-primary-foreground shadow-[var(--shadow-brand)] hover:brightness-105\",\r\n        brandBlue:\r\n          \"bg-[image:var(--gradient-blue)] text-(--brand-blue-foreground) shadow-[0_12px_28px_-16px_rgba(37,99,235,0.8)] hover:brightness-105\",\r\n        secondary:\r\n          \"border border-border bg-card text-foreground hover:bg-muted\",\r\n        outline:\r\n          \"border border-primary/35 bg-primary/5 text-primary hover:border-primary hover:bg-primary/10\",\r\n        ghost: \"text-muted-foreground hover:bg-muted hover:text-foreground\",\r\n        destructive:\r\n          \"border border-destructive/20 bg-destructive/10 text-destructive hover:bg-destructive/15\",\r\n        link: \"text-primary underline-offset-4 hover:underline\",\r\n      },\r\n      size: {\r\n        default: \"h-10 px-4 py-2\",\r\n        xs: \"h-7 rounded-[calc(var(--radius)-6px)] px-2.5 text-xs\",\r\n        sm: \"h-9 px-3\",\r\n        lg: \"h-11 rounded-md px-6 text-base\",\r\n        icon: \"size-10\",\r\n        \"icon-sm\": \"size-8\",\r\n        \"icon-lg\": \"size-11 rounded-md\",\r\n      },\r\n    },\r\n    defaultVariants: {\r\n      variant: \"default\",\r\n      size: \"default\",\r\n    },\r\n  },\r\n);\r\n\r\n/**\r\n * Primary action control for the design system.\r\n */\r\nexport interface ButtonProps\r\n  extends\r\n    React.ButtonHTMLAttributes<HTMLButtonElement>,\r\n    VariantProps<typeof buttonVariants> {\r\n  asChild?: boolean;\r\n}\r\n\r\n/**\r\n * Renders a shadcn-style button with Trendlink-inspired brand variants.\r\n */\r\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\r\n  ({ className, variant, size, asChild = false, ...props }, ref) => {\r\n    const Comp = asChild ? Slot : \"button\";\r\n\r\n    return (\r\n      <Comp\r\n        ref={ref}\r\n        className={cn(buttonVariants({ variant, size }), className)}\r\n        data-slot=\"button\"\r\n        {...props}\r\n      />\r\n    );\r\n  },\r\n);\r\n\r\nButton.displayName = \"Button\";\r\n\r\nexport { buttonVariants };\r\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

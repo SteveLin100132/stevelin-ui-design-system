@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Text input with branded focus and validation states.",
+  "registryDependencies": [
+    "http://localhost:3000/registry/stevelin-theme.json",
+    "http://localhost:3000/registry/stevelin-utils.json"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/ui/input/index.tsx",
+      "content": "import * as React from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\n/**\r\n * Shared text input used across forms and Storybook examples.\r\n */\r\nexport type InputProps = React.InputHTMLAttributes<HTMLInputElement>;\r\n\r\n/**\r\n * Renders a form input with the design system focus and validation states.\r\n */\r\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(\r\n  ({ className, type = \"text\", ...props }, ref) => {\r\n    return (\r\n      <input\r\n        ref={ref}\r\n        type={type}\r\n        className={cn(\r\n          \"border-input bg-card text-foreground placeholder:text-muted-foreground/80 focus-visible:border-primary focus-visible:ring-ring/15 aria-invalid:border-destructive aria-invalid:ring-destructive/10 flex h-10 w-full rounded-sm border px-3 py-2 text-sm shadow-xs transition-[border-color,box-shadow] outline-none file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-4\",\r\n          className,\r\n        )}\r\n        data-slot=\"input\"\r\n        {...props}\r\n      />\r\n    );\r\n  },\r\n);\r\n\r\nInput.displayName = \"Input\";\r\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

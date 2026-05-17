@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stevelin-utils",
+  "title": "Stevelin Utils",
+  "description": "Shared className merge utility used by Stevelin UI components.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/lib/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\r\nimport { twMerge } from \"tailwind-merge\";\r\n\r\n/**\r\n * Merges conditional class names and resolves Tailwind conflicts.\r\n */\r\nexport function cn(...inputs: ClassValue[]) {\r\n  return twMerge(clsx(inputs));\r\n}\r\n",
+      "type": "registry:lib",
+      "target": "src/lib/utils.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

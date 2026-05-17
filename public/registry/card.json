@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "description": "Composable surface container for dashboard and form layouts.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "http://localhost:3000/registry/stevelin-theme.json",
+    "http://localhost:3000/registry/stevelin-utils.json"
+  ],
+  "files": [
+    {
+      "path": "packages/ui/src/components/ui/card/index.tsx",
+      "content": "import * as React from \"react\";\r\nimport { cva, type VariantProps } from \"class-variance-authority\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst cardVariants = cva(\r\n  \"rounded-lg border border-border bg-card text-card-foreground shadow-[var(--shadow-soft)]\",\r\n  {\r\n    variants: {\r\n      size: {\r\n        default: \"\",\r\n        sm: \"text-sm\",\r\n      },\r\n    },\r\n    defaultVariants: {\r\n      size: \"default\",\r\n    },\r\n  },\r\n);\r\n\r\n/**\r\n * Root card container variant props.\r\n */\r\nexport interface CardProps\r\n  extends\r\n    React.HTMLAttributes<HTMLDivElement>,\r\n    VariantProps<typeof cardVariants> {}\r\n\r\n/**\r\n * Renders a composable card container.\r\n */\r\nexport function Card({ className, size, ...props }: CardProps) {\r\n  return (\r\n    <div\r\n      className={cn(cardVariants({ size }), className)}\r\n      data-slot=\"card\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Wraps the top section of a card.\r\n */\r\nexport function CardHeader({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLDivElement>) {\r\n  return (\r\n    <div\r\n      className={cn(\"flex flex-col gap-1.5 p-6\", className)}\r\n      data-slot=\"card-header\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Positions actions in the header corner.\r\n */\r\nexport function CardAction({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLDivElement>) {\r\n  return (\r\n    <div\r\n      className={cn(\"ml-auto flex items-center gap-2 self-start\", className)}\r\n      data-slot=\"card-action\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Renders the card title.\r\n */\r\nexport function CardTitle({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLHeadingElement>) {\r\n  return (\r\n    <h3\r\n      className={cn(\r\n        \"text-card-foreground text-lg leading-none font-semibold tracking-tight\",\r\n        className,\r\n      )}\r\n      data-slot=\"card-title\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Renders the supporting copy below the title.\r\n */\r\nexport function CardDescription({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLParagraphElement>) {\r\n  return (\r\n    <p\r\n      className={cn(\"text-muted-foreground text-sm\", className)}\r\n      data-slot=\"card-description\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Wraps the main card body.\r\n */\r\nexport function CardContent({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLDivElement>) {\r\n  return (\r\n    <div\r\n      className={cn(\"px-6 pb-6\", className)}\r\n      data-slot=\"card-content\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\n/**\r\n * Wraps actions and supporting content at the bottom of a card.\r\n */\r\nexport function CardFooter({\r\n  className,\r\n  ...props\r\n}: React.HTMLAttributes<HTMLDivElement>) {\r\n  return (\r\n    <div\r\n      className={cn(\"flex items-center gap-3 px-6 pb-6\", className)}\r\n      data-slot=\"card-footer\"\r\n      {...props}\r\n    />\r\n  );\r\n}\r\n\r\nexport { cardVariants };\r\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/card.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
