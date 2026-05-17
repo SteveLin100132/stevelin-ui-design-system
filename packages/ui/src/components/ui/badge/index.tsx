@@ -13,14 +13,16 @@ const badgeVariants = cva(
         orange: "border-primary/15 bg-primary/10 text-primary",
         blue: "border-[color:color-mix(in_srgb,var(--brand-blue)_25%,white)] bg-secondary text-secondary-foreground",
         success:
-          "border-[color:color-mix(in_srgb,var(--color-success)_30%,white)] bg-[color:color-mix(in_srgb,var(--color-success)_14%,white)] text-[color:color-mix(in_srgb,var(--color-success)_78%,black)]",
+          "border-[var(--success-border)] bg-[var(--success-bg)] text-[#15803d]",
         warning:
-          "border-[color:color-mix(in_srgb,var(--color-warning)_30%,white)] bg-[color:color-mix(in_srgb,var(--color-warning)_14%,white)] text-[color:color-mix(in_srgb,var(--color-warning)_78%,black)]",
-        danger: "border-destructive/15 bg-destructive/10 text-destructive",
+          "border-[var(--warning-border)] bg-[var(--warning-bg)] text-[var(--warning-foreground)]",
+        danger:
+          "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-foreground)]",
         neutral: "border-border bg-card text-foreground",
         secondary:
           "border-[color:color-mix(in_srgb,var(--brand-blue)_25%,white)] bg-secondary text-secondary-foreground",
-        destructive: "border-destructive/15 bg-destructive/10 text-destructive",
+        destructive:
+          "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-foreground)]",
         outline: "border-border bg-card text-foreground",
         ghost: "border-transparent bg-muted text-muted-foreground",
         link: "border-transparent px-0 text-primary underline-offset-4 hover:underline",

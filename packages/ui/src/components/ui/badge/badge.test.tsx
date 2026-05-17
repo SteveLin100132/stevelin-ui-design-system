@@ -12,6 +12,6 @@ describe("Badge", () => {
   it("applies destructive styling", () => {
     render(<Badge variant="destructive">Deprecated</Badge>);
 
-    expect(screen.getByText("Deprecated")).toHaveClass("text-destructive");
+    expect(screen.getByText("Deprecated")).toHaveClass("bg-[var(--danger-bg)]");
   });
 });

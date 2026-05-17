@@ -9,14 +9,17 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "border-primary/15 bg-primary/5 text-foreground",
-        orange: "border-primary/20 bg-primary/10 text-primary",
+        orange:
+          "border-[#fed7aa] bg-[#fff7ed] text-[#c2410c] [&_[data-slot=alert-description]]:text-[#f97316]",
         success:
-          "border-[color:color-mix(in_srgb,var(--color-success)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-success)_14%,white)] text-[color:color-mix(in_srgb,var(--color-success)_72%,black)]",
+          "border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success-foreground)] [&_[data-slot=alert-description]]:text-[var(--success)]",
         warning:
-          "border-[color:color-mix(in_srgb,var(--color-warning)_35%,white)] bg-[color:color-mix(in_srgb,var(--color-warning)_14%,white)] text-[color:color-mix(in_srgb,var(--color-warning)_72%,black)]",
-        danger: "border-destructive/20 bg-destructive/10 text-destructive",
-        info: "border-[color:color-mix(in_srgb,var(--brand-blue)_35%,white)] bg-[color:color-mix(in_srgb,var(--brand-blue)_10%,white)] text-[color:color-mix(in_srgb,var(--brand-blue)_76%,black)]",
-        destructive: "border-destructive/20 bg-destructive/10 text-destructive",
+          "border-[var(--warning-border)] bg-[var(--warning-bg)] text-[var(--warning-foreground)] [&_[data-slot=alert-description]]:text-[#d97706]",
+        danger:
+          "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-foreground)] [&_[data-slot=alert-description]]:text-[var(--danger)]",
+        info: "border-[var(--info-border)] bg-[var(--info-bg)] text-[var(--info-foreground)] [&_[data-slot=alert-description]]:text-[var(--info)]",
+        destructive:
+          "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-foreground)] [&_[data-slot=alert-description]]:text-[var(--danger)]",
       },
     },
     defaultVariants: {

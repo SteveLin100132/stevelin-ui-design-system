@@ -17,13 +17,29 @@ describe("Alert", () => {
     expect(screen.getByText("Package built successfully")).toBeInTheDocument();
   });
 
-  it("supports destructive variant", () => {
+  it("supports success semantic variant", () => {
+    render(
+      <Alert variant="success">
+        <AlertTitle>All systems healthy</AlertTitle>
+      </Alert>,
+    );
+
+    expect(screen.getByRole("alert")).toHaveClass("bg-[var(--success-bg)]");
+    expect(screen.getByRole("alert")).toHaveClass(
+      "border-[var(--success-border)]",
+    );
+  });
+
+  it("supports destructive alias with danger colors", () => {
     render(
       <Alert variant="destructive">
         <AlertTitle>Build failed</AlertTitle>
       </Alert>,
     );
 
-    expect(screen.getByRole("alert")).toHaveClass("text-destructive");
+    expect(screen.getByRole("alert")).toHaveClass("bg-[var(--danger-bg)]");
+    expect(screen.getByRole("alert")).toHaveClass(
+      "border-[var(--danger-border)]",
+    );
   });
 });

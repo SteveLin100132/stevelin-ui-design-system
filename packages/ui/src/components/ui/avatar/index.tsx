@@ -16,8 +16,7 @@ const avatarVariants = cva(
       tone: {
         orange: "bg-primary/15 text-primary",
         blue: "bg-secondary text-(--brand-blue)",
-        green:
-          "bg-[color:color-mix(in_srgb,var(--color-success)_14%,white)] text-[color:color-mix(in_srgb,var(--color-success)_78%,black)]",
+        green: "bg-[var(--success-bg)] text-[#15803d]",
         neutral: "bg-muted text-muted-foreground",
       },
       shape: {

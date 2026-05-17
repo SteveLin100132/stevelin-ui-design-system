@@ -9,9 +9,8 @@ const inputVariants = cva(
     variants: {
       status: {
         default: "border-input",
-        success:
-          "border-[color:color-mix(in_srgb,var(--color-success)_55%,white)]",
-        error: "border-destructive",
+        success: "border-[var(--success)]",
+        error: "border-[var(--danger)]",
       },
       focusColor: {
         orange: "focus-visible:border-primary",
